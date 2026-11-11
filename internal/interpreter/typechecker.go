@@ -375,6 +375,21 @@ func typeCheckMemory(d *TypeCheckSubData) (*TypeResult, error) {
 		if t2 != types.ValueTypeInt && t2 != types.ValueTypeString {
 			p.ExpectNameType("value", t2.Format(), "int", "string")
 		}
+	} else if d.token.Equals("tload", types.TokenTypeKeyword) {
+		if d.base.typeStack.Len() < 1 {
+			p.Empty()
+		}
+
+		t1, ok := d.base.typeStack.Pop()
+		if !ok {
+			p.GetNameValue(-1, "name")
+		}
+
+		if t1 != types.ValueTypeString {
+			p.ExpectNameType("name", t1.Format(), "string")
+		}
+
+		d.base.typeStack.Push(types.ValueTypeString)
 	} else if d.token.Equals("iload", types.TokenTypeKeyword) {
 		if d.base.typeStack.Len() < 1 {
 			p.Empty()

@@ -349,7 +349,7 @@ var keywords = map[string]bool{
 	"if": true, "unless": true, "else": true,
 	"ret": true,
 	"dup": true, "over": true, "swap": true, "2dup": true, "2swap": true, "drop": true, "nop": true,
-	"store": true, "iload": true, "sload": true,
+	"store": true, "iload": true, "sload": true, "tload": true,
 	"download": true, "move": true, "copy": true, "exist": true, "touch": true, "mkdir": true, "rm": true, "readfile": true,
 	"unzip": true, "lsf": true, "getf": true, "lsd": true, "getd": true,
 	"concat": true, "tostring": true, "token": true, "absolute": true, "relative": true,

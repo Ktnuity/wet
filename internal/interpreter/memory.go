@@ -28,6 +28,26 @@ func (ip *Interpreter) load(name string) (types.DataType, error) {
 	return value, fmt.Errorf("failed to load(%s). value found, but unknown type.", name)
 }
 
+func (ip *Interpreter) loadType(name string) (string, error) {
+	var value types.DataType
+	value, ok := ip.memory[name]
+	if !ok {
+		return "", nil
+	}
+
+	if _, ok := value.String(); ok {
+		ip.runtimev("loaded type string")
+		return "string", nil
+	}
+
+	if _, ok := value.Int(); ok {
+		ip.runtimev("loaded type int")
+		return "int", nil
+	}
+
+	return "", fmt.Errorf("failed to loadType(%s). value found, but unknown type.", name)
+}
+
 func (ip *Interpreter) store(name string, value types.DataType) error {
 	s1, okString := value.String()
 	n1, okInt := value.Int()

@@ -27,6 +27,29 @@ func (ip *Interpreter) StepMemory(d *StepData) *StepResult {
 		}
 
 		ip.store(name, vValue)
+	} else if d.token.Equals("tload", types.TokenTypeKeyword) {
+		if ip.stack.Len() < 1 {
+			return ip.runtimeverr(d, "failed to run step. tload operator failed. stack is empty.")
+		}
+
+		ip.runtimev("loading stored type from memory.")
+		vName, err := ip.pop()
+		if err != nil {
+			return ip.runtimeverr(d, "failed to run step. tload operator failed. failed to get name: %v", err)
+		}
+
+		name, ok := vName.String()
+		if !ok {
+			return ip.runtimeverr(d, "failed to run step. tload operator failed. failed to get name value.")
+		}
+
+		value, err := ip.loadType(name)
+		if err != nil {
+			return ip.runtimeverr(d, "failed to run step. tload operator failed. failed to load memory: %v", err)
+		}
+
+		ip.spush(value)
+		ip.runtimev("pushed \"%s\"", value)
 	} else if d.token.Equals("iload", types.TokenTypeKeyword) {
 		if ip.stack.Len() < 1 {
 			return ip.runtimeverr(d, "failed to run step. iload operator failed. stack is empty.")

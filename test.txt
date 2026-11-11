@@ -1,4 +1,5 @@
 tests/typecheck/init.wet
+tests/tload/init.wet
 tests/arithmetics/init.wet
 tests/langtest/init.wet
 tests/proc/init.wet

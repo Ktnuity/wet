@@ -1,0 +1,81 @@
+proc cache_on int do
+    "cache" iload
+end
+
+proc cstore do
+    "stored" tload "int" != if
+        1 "stored" store ret
+    end
+    "stored" iload ++ "stored" store
+end
+
+proc cload do
+    "loaded" tload "int" != if
+        1 "loaded" store ret
+    end
+    "loaded" iload ++ "loaded" store
+end
+
+proc print_stores do
+    "stored" tload "int" != if
+        "no fstore used." putln ret
+    end
+
+    "stored" iload tostring " fstore calls used." + putln
+end
+
+proc print_loads do
+    "loaded" tload "int" != if
+        "no fload used." putln ret
+    end
+
+    "loaded" iload tostring " fload calls used." + putln
+end
+
+# fstore(value, n) -> void
+proc fstore in int int do
+    "result" swap + store
+    cstore
+end
+
+# fload(n) -> (value|-1)
+proc fload int in int do
+    cache_on unless drop -1 ret end
+
+    "result" swap +
+
+    dup tload "int" != if
+        drop -1 ret
+    end
+
+    iload
+    cload
+end
+
+proc fib int in int do
+    dup fload
+    dup 0 >= if
+        swap drop ret
+    end drop
+
+    dup 1 <= if
+        dup 2dup fstore drop
+        ret
+    end
+    dup -- fib
+    over 2 - fib
+    +
+
+    swap over swap fstore
+end
+
+"enter n: " puts 5 dup .
+"enter cache: " puts 1 dup .
+"cache" store
+
+fib .
+
+cache_on if
+    print_stores
+    print_loads
+end
